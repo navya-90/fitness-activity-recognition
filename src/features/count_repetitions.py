@@ -146,3 +146,4 @@ rep_df
 
 error = round(mean_absolute_error(rep_df["reps"], rep_df["reps_pred"]), 2)
 rep_df.groupby(["label", "category"])[["reps", "reps_pred"]].mean().plot.bar()
+rep_df.to_csv("reports/repetition_count_results.csv", index=False)

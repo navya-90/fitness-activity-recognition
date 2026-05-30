@@ -216,6 +216,7 @@ for i, f in zip(range(len(possible_feature_sets)), feature_names):
     score_df = pd.concat([score_df, new_scores])
 
 print(score_df.sort_values("accuracy", ascending=False))
+score_df.to_csv("reports/model_comparison.csv", index=False)
 # --------------------------------------------------------------
 # Create a grouped bar plot to compare the results
 # --------------------------------------------------------------
@@ -335,6 +336,7 @@ for i, j in itertools.product(range(cm.shape[0]), range(cm.shape[1])):
 plt.ylabel("True label")
 plt.xlabel("Predicted label")
 plt.grid(False)
+plt.savefig("reports/confusion_matrix_rf.png", bbox_inches="tight")
 plt.show()
 
 # --------------------------------------------------------------
